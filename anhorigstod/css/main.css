@@ -1,0 +1,402 @@
+/* ── Fonts (self-hosted) ─────────────────────────────────── */
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/eb-garamond.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/eb-garamond-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-500.woff2') format('woff2');
+}
+
+
+/* ── Base ────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --paper: #dea76d;
+  --ink:   #15110d;
+  --red:   #ed1c24;
+
+  --font-serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --gutter: clamp(1.25rem, 6.5vw, 9rem);
+
+  --text:  clamp(1.1875rem, 0.9rem + 1.2vw, 1.6rem);
+  --bar:    calc(0.2 * var(--text));
+  --indent: calc(1.5 * var(--text));   /* bar + gap: where the lede's text starts */
+  --small: clamp(0.78rem, 0.7rem + 0.3vw, 1.1rem);
+  --tiny:  clamp(0.68rem, 0.61rem + 0.24vw, 0.95rem);
+}
+
+html {
+  background-color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper) url('../assets/paper.webp') 0 0 / 320px 320px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text);
+  font-weight: 460;
+  line-height: 1.45;
+  font-variant-numeric: oldstyle-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: var(--red);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+
+/* ── Front: the two stills, the red circles and the title ── */
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.still {
+  position: relative;
+}
+
+.still img {
+  width: 100%;
+}
+
+/* Red circle, printed over the still like on the card.
+   Sizes are relative to the still so the composition scales as one piece. */
+.still::after {
+  content: '';
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.still--window {
+  width: 82.5%;
+  justify-self: end;
+}
+
+.still--window::after {
+  width: 28.9%;
+  left: 21.6%;
+  top: 16.8%;
+}
+
+.still--arm {
+  width: 71.7%;
+  justify-self: start;
+}
+
+.still--arm::after {
+  width: 33.2%;
+  left: 84.6%;
+  top: 29.8%;
+}
+
+.title {
+  padding: 6vw var(--gutter) 6.6vw;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 2.1;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.title span {
+  display: block;
+  white-space: nowrap;
+  /* letter-spacing trails every glyph; pull the last one back to keep the line centred */
+  margin-right: -0.2em;
+}
+
+.lede {
+  margin: clamp(3.5rem, 15vw, 7rem) var(--gutter) 0;
+  padding-left: calc(var(--indent) - var(--bar));
+  border-left: var(--bar) solid var(--ink);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+
+/* ── Back: who it is for, what is offered, contact ───────── */
+
+.back {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2.75rem, 9vw, 4rem);
+  padding: clamp(3rem, 12vw, 5rem) var(--gutter) 0;
+}
+
+/* Text on the back lines up with the lede's text, not its bar */
+.back__col {
+  padding-left: var(--indent);
+  max-width: 34em;
+}
+
+.back__col > section + section {
+  margin-top: clamp(2.75rem, 9vw, 4rem);
+}
+
+.label {
+  margin-bottom: 0.9em;
+  font-family: var(--font-mono);
+  font-size: var(--small);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.arrows li {
+  position: relative;
+  padding-left: 1.45em;
+  text-wrap: pretty;
+}
+
+.arrows li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.47em;
+  width: 0.82em;
+  height: 0.56em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 15' fill='none' stroke='%2315110d' stroke-width='1.5'%3E%3Cpath d='M0 7.5h20.5M14.5 1.5l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.back__col > p {
+  margin-top: 0.7em;
+  text-wrap: pretty;
+}
+
+.contact {
+  display: grid;
+  justify-items: start;
+  row-gap: 0.22em;
+}
+
+
+/* ── Colophon ────────────────────────────────────────────── */
+
+.colophon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.25rem;
+  padding: clamp(4rem, 14vw, 6rem) var(--gutter) clamp(2.5rem, 8vw, 4rem);
+}
+
+.colophon__text {
+  padding-left: var(--indent);
+  max-width: 34rem;
+  font-family: var(--font-mono);
+  font-size: var(--tiny);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  font-variant-numeric: normal;
+}
+
+/* "bl a" is set with a narrow space on the card */
+.colophon__text .abbr {
+  word-spacing: -0.3em;
+  white-space: nowrap;
+}
+
+.colophon__logo {
+  display: block;
+  flex: none;
+  width: clamp(4.5rem, 7vw, 8.5rem);
+  margin-left: var(--indent);
+  transition: opacity 0.15s;
+}
+
+.colophon__logo:hover {
+  opacity: 0.7;
+}
+
+.colophon__logo img {
+  width: 100%;
+}
+
+
+/* ── Wide screens: the card laid out in landscape ────────── */
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+
+  :root {
+    --text: clamp(1.125rem, 0.6rem + 0.9vw, 1.875rem);
+  }
+
+  .front {
+    grid-template-columns: 43vw 7vw 50vw;
+    grid-template-rows: minmax(26vw, auto) 8vw minmax(24vw, auto);
+  }
+
+  .still img,
+  .still picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .still img {
+    object-fit: cover;
+  }
+
+  .still--window {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .still--arm {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .still--arm img {
+    object-position: 72% 50%;
+  }
+
+  .title {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    align-self: center;
+    padding: 2rem 1rem;
+    font-size: clamp(0.95rem, 1.95vw, 2.9rem);
+  }
+
+  .lede {
+    grid-column: 3;
+    grid-row: 3;
+    align-self: center;
+    margin: clamp(1.25rem, 2.5vw, 3rem) var(--gutter) clamp(1.25rem, 2.5vw, 3rem) 5vw;
+  }
+
+  .back {
+    grid-template-columns: 50vw minmax(0, 1fr);
+    padding: clamp(5rem, 9vw, 11rem) 0 0;
+  }
+
+  .back__col {
+    max-width: none;
+  }
+
+  .back__col:first-child {
+    padding-left: var(--gutter);
+    padding-right: 7vw;
+  }
+
+  .back__col:last-child {
+    padding-left: calc(5vw + var(--indent));
+    padding-right: var(--gutter);
+  }
+
+  .colophon {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-top: clamp(5rem, 9vw, 11rem);
+  }
+
+  .colophon__text {
+    padding-left: 0;
+    max-width: none;
+  }
+
+  .colophon__logo {
+    margin-left: 0;
+  }
+}
+
+
+/* ── Print ───────────────────────────────────────────────── */
+
+@media print {
+  html, body {
+    background: #fff;
+  }
+}
